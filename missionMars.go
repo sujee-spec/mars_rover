@@ -1,6 +1,9 @@
 package missionmars
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
 type Plateau struct {
 	X, Y int
@@ -56,21 +59,22 @@ func (r *Rover) moveForward() *Rover {
 	return r
 }
 
-func (r *Rover) MoveRover(inst string) (*Rover, error) {
+func (p *Plateau) MoveRover(r *Rover, inst string) (*Rover, error) {
 
 	for i := 0; i < len(inst); i++ {
 		switch inst[i] {
 		case 'L':
 			//move 90 anticlock
 			r.Direction = (r.Direction + 1) % 4
-			return r, nil
 		case 'R':
 			r.Direction = (r.Direction + 3) % 4
-			return r, nil
 		case 'M':
-			r.moveForward()
-			return r, nil
+			if r.A < p.X && r.B < p.Y && r.A > 0 && r.B > 0 {
+				r.moveForward()
+			}
+		default:
+			return r, fmt.Errorf("invalid instruction: %c", inst[i])
 		}
 	}
-	return nil, nil
+	return r, nil
 }

@@ -127,7 +127,7 @@ func TestMoveRoverToLeftDirection(t *testing.T) {
 	plateau, _ := NewPlateau(5, 5)
 	rover, _ := plateau.NewRover(2, 4, S)
 
-	rover.MoveRover("L")
+	plateau.MoveRover(rover, "L")
 
 	if rover.Direction != E {
 		t.Errorf("rover should move form south to east on instruction 'L'")
@@ -137,7 +137,7 @@ func TestMoveRoverToRightDirection(t *testing.T) {
 	plateau, _ := NewPlateau(5, 5)
 	rover, _ := plateau.NewRover(2, 4, S)
 
-	rover.MoveRover("R")
+	plateau.MoveRover(rover, "R")
 	if rover.Direction != W {
 		t.Errorf("rover should move from south to west on instruction 'R'")
 	}
@@ -146,7 +146,7 @@ func TestMoveRoverForwardInEastDirection(t *testing.T) {
 	plateau, _ := NewPlateau(5, 5)
 	rover, _ := plateau.NewRover(1, 2, E)
 
-	rover.MoveRover("M")
+	plateau.MoveRover(rover, "M")
 	if rover.A != 2 {
 		t.Errorf("on command 'M' with direction 'E' x coordinate should become 2")
 	}
@@ -155,7 +155,7 @@ func TestMoveRoverForwardInNorthDirection(t *testing.T) {
 	plateau, _ := NewPlateau(5, 5)
 	rover, _ := plateau.NewRover(1, 2, N)
 
-	rover.MoveRover("M")
+	plateau.MoveRover(rover, "M")
 	if rover.B != 3 {
 		t.Errorf("on command 'M' with direction '1,2,N' coordinates should become '1,3,N'")
 	}
@@ -164,7 +164,7 @@ func TestMoveRoverForwardInWestDirection(t *testing.T) {
 	plateau, _ := NewPlateau(5, 5)
 	rover, _ := plateau.NewRover(1, 2, W)
 
-	rover.MoveRover("M")
+	plateau.MoveRover(rover, "M")
 	if rover.A != 0 {
 		t.Errorf("on command 'M' with direction '1,2,W' coordinates should become '0,2,W'")
 	}
@@ -173,8 +173,29 @@ func TestMoveRoverForwardInSouthDirection(t *testing.T) {
 	plateau, _ := NewPlateau(5, 5)
 	rover, _ := plateau.NewRover(1, 2, S)
 
-	rover.MoveRover("M")
+	plateau.MoveRover(rover, "M")
 	if rover.B != 1 {
 		t.Errorf("on command 'M' with direction '1,2,S' coordinates should become '1,1,S'")
+	}
+}
+
+func TestMoveRoverForwardMultipleTimeWithDirectionChangeAtLast(t *testing.T) {
+	plateau, _ := NewPlateau(5, 5)
+	rover, _ := plateau.NewRover(0, 0, E)
+
+	_, err := plateau.MoveRover(rover, "MMMML")
+
+	if err != nil {
+		t.Errorf("rover's direction should change from east to west")
+	}
+}
+func TestCheckForInvalidInstruction(t *testing.T) {
+	plateau, _ := NewPlateau(5, 5)
+	rover, _ := plateau.NewRover(0, 0, E)
+
+	_, err := plateau.MoveRover(rover, "MKMML")
+
+	if err == nil {
+		t.Errorf("'MKMML' is an invalid instruction")
 	}
 }
