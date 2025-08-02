@@ -133,3 +133,12 @@ func TestMoveRoverToLeftDirection(t *testing.T) {
 		t.Errorf("rover should move form south to east on instruction 'L'")
 	}
 }
+func TestMoveRoverToRightDirection(t *testing.T) {
+	plateau, _ := NewPlateau(5, 5)
+	rover, _ := plateau.NewRover(2, 4, S)
+
+	rover.MoveRover("R")
+	if rover.Direction != W {
+		t.Errorf("rover should move from south to west on instruction 'R'")
+	}
+}

@@ -48,6 +48,9 @@ func (r *Rover) MoveRover(inst string) (*Rover, error) {
 			//move 90 anticlock
 			r.Direction = (r.Direction + 1) % 4
 			return r, nil
+		case 'R':
+			r.Direction = (r.Direction + 3) % 4
+			return r, nil
 		}
 	}
 	return nil, nil
