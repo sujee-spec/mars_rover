@@ -11,7 +11,10 @@ type direction struct {
 }
 
 var (
+	E = direction{name: "East"}
+	W = direction{name: "West"}
 	N = direction{name: "North"}
+	S = direction{name: "South"}
 )
 
 type Rover struct {

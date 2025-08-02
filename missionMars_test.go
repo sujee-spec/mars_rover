@@ -79,3 +79,46 @@ func TestCheckRoverCannotGoBeyondPlateauRange(t *testing.T) {
 		t.Errorf("cannot create rover with coordinates (6,5) going beyong plateau")
 	}
 }
+
+func TestCreateRoverWithEastDirection(t *testing.T) {
+	plateau, _ := NewPlateau(4, 5)
+	_, err := plateau.NewRover(1, 3, E)
+
+	if err != nil {
+		t.Errorf("rover should be created with east direction")
+	}
+}
+
+func TestCreateRoverWithWestDirection(t *testing.T) {
+	plateau, _ := NewPlateau(6, 9)
+	_, err := plateau.NewRover(5, 2, W)
+
+	if err != nil {
+		t.Errorf("rover should be created with west direction")
+	}
+}
+func TestCreateRoverWithNorthDirection(t *testing.T) {
+	plateau, _ := NewPlateau(4, 5)
+	_, err := plateau.NewRover(1, 3, N)
+
+	if err != nil {
+		t.Errorf("rover should be created with north direction")
+	}
+}
+func TestCreateRoverWithSouthDirection(t *testing.T) {
+	plateau, _ := NewPlateau(10, 20)
+	_, err := plateau.NewRover(1, 3, S)
+
+	if err != nil {
+		t.Errorf("rover should be created with south direction")
+	}
+}
+
+func TestCheckDirectionNameForSouth(t *testing.T) {
+	plateau, _ := NewPlateau(5, 5)
+	rover, _ := plateau.NewRover(2, 4, S)
+
+	if rover.Direction.name != "South" {
+		t.Errorf("the name for south direction should be 'South'")
+	}
+}
