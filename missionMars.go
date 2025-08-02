@@ -39,3 +39,16 @@ func (p *Plateau) NewRover(a, b int, d direction) (*Rover, error) {
 	}
 	return &Rover{A: a, B: b, Direction: d}, nil
 }
+
+func (r *Rover) MoveRover(inst string) (*Rover, error) {
+
+	for i := 0; i < len(inst); i++ {
+		switch inst[i] {
+		case 'L':
+			//move 90 anticlock
+			r.Direction = (r.Direction + 1) % 4
+			return r, nil
+		}
+	}
+	return nil, nil
+}
