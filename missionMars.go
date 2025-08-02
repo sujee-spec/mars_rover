@@ -19,6 +19,10 @@ func NewPlateau(x, y int) (*Plateau, error) {
 	return &plateau, nil
 }
 
-func NewRover(a, b int) (Rover, error) {
-	return Rover{a, b}, nil
+func NewRover(a, b int) (*Rover, error) {
+	if a < 0 || b < 0 {
+		return nil, errors.New("cannot create rover with negative coordinates")
+	}
+
+	return &Rover{a, b}, nil
 }

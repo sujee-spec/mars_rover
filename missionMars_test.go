@@ -43,3 +43,27 @@ func TestCreateNewRover(t *testing.T) {
 		t.Errorf("rover must exist with 1,2 coordinates")
 	}
 }
+
+func TestCannotCreateRoverWithNegXCoordinate(t *testing.T) {
+	_, error := NewRover(-1, 0)
+
+	if error == nil {
+		t.Errorf("rover cannot be created with negative x coordinate")
+	}
+}
+
+func TestCannotCreateRoverWithNegYCoordinate(t *testing.T) {
+	_, error := NewPlateau(3, -2)
+
+	if error == nil {
+		t.Errorf("rover cannot be created with negative Y coordinate")
+	}
+}
+
+func TestCannotCreateRoverWithNegXAndYCoordinate(t *testing.T) {
+	_, error := NewRover(-1, -2)
+
+	if error == nil {
+		t.Errorf("rover cannot be created with negative X and Y coordinate")
+	}
+}
