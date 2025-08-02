@@ -6,8 +6,17 @@ type Plateau struct {
 	X, Y int
 }
 
+type direction struct {
+	name string
+}
+
+var (
+	N = direction{name: "North"}
+)
+
 type Rover struct {
-	A, B int
+	A, B      int
+	Direction direction
 }
 
 func NewPlateau(x, y int) (*Plateau, error) {
@@ -19,7 +28,7 @@ func NewPlateau(x, y int) (*Plateau, error) {
 	return &plateau, nil
 }
 
-func (p *Plateau) NewRover(a, b int) (*Rover, error) {
+func (p *Plateau) NewRover(a, b int, d direction) (*Rover, error) {
 	if a < 0 || b < 0 {
 		return nil, errors.New("cannot create rover with negative coordinates")
 	}
@@ -27,5 +36,5 @@ func (p *Plateau) NewRover(a, b int) (*Rover, error) {
 	if a > p.X || b > p.Y {
 		return nil, errors.New("rover cannot go beyond plateau")
 	}
-	return &Rover{A: a, B: b}, nil
+	return &Rover{A: a, B: b, Direction: d}, nil
 }
