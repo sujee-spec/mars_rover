@@ -3,7 +3,7 @@ package missionmars
 import "errors"
 
 type Plateau struct {
-	x, y int
+	X, Y int
 }
 
 func NewPlateau(x, y int) (*Plateau, error) {
