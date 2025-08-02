@@ -6,15 +6,13 @@ type Plateau struct {
 	X, Y int
 }
 
-type direction struct {
-	name string
-}
+type direction int
 
-var (
-	E = direction{name: "East"}
-	W = direction{name: "West"}
-	N = direction{name: "North"}
-	S = direction{name: "South"}
+const (
+	E direction = iota
+	N
+	W
+	S
 )
 
 type Rover struct {

@@ -118,7 +118,7 @@ func TestCheckDirectionNameForSouth(t *testing.T) {
 	plateau, _ := NewPlateau(5, 5)
 	rover, _ := plateau.NewRover(2, 4, S)
 
-	if rover.Direction.name != "South" {
-		t.Errorf("the name for south direction should be 'South'")
+	if rover.Direction != 3 {
+		t.Errorf("the int value for south direction should be 3")
 	}
 }
