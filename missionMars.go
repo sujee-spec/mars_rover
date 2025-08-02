@@ -41,19 +41,17 @@ func (p *Plateau) NewRover(a, b int, d direction) (*Rover, error) {
 }
 
 func (r *Rover) moveForward() *Rover {
-	if r.Direction == E {
+
+	switch r.Direction {
+	case E:
 		r.A = r.A + 1
-		return r
-	}
-	if r.Direction == N {
+	case N:
 		r.B = r.B + 1
-		return r
-	}
-	if r.Direction == W {
+	case W:
 		r.A = r.A - 1
-		return r
+	case S:
+		r.B = r.B - 1
 	}
-	r.B = r.B - 1
 
 	return r
 }
