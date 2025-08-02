@@ -49,7 +49,13 @@ func (r *Rover) moveForward() *Rover {
 		r.B = r.B + 1
 		return r
 	}
-	return nil
+	if r.Direction == W {
+		r.A = r.A - 1
+		return r
+	}
+	r.B = r.B - 1
+
+	return r
 }
 
 func (r *Rover) MoveRover(inst string) (*Rover, error) {

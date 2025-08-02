@@ -160,3 +160,21 @@ func TestMoveRoverForwardInNorthDirection(t *testing.T) {
 		t.Errorf("on command 'M' with direction '1,2,N' coordinates should become '1,3,N'")
 	}
 }
+func TestMoveRoverForwardInWestDirection(t *testing.T) {
+	plateau, _ := NewPlateau(5, 5)
+	rover, _ := plateau.NewRover(1, 2, W)
+
+	rover.MoveRover("M")
+	if rover.A != 0 {
+		t.Errorf("on command 'M' with direction '1,2,W' coordinates should become '0,2,W'")
+	}
+}
+func TestMoveRoverForwardInSouthDirection(t *testing.T) {
+	plateau, _ := NewPlateau(5, 5)
+	rover, _ := plateau.NewRover(1, 2, S)
+
+	rover.MoveRover("M")
+	if rover.B != 1 {
+		t.Errorf("on command 'M' with direction '1,2,S' coordinates should become '1,1,S'")
+	}
+}
