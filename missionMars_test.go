@@ -11,3 +11,27 @@ func TestNewPlateau(t *testing.T) {
 		t.Errorf("Plateau struct should be created with 5,5 co-ordinates")
 	}
 }
+
+func TestCannotCreatePlateauWithNegXCoordinate(t *testing.T) {
+	_, error := NewPlateau(-1, 0)
+
+	if error == nil {
+		t.Errorf("plateau cannot be created with negative x coordinate")
+	}
+}
+
+func TestCannotCreatePlateauWithNegYCoordinate(t *testing.T) {
+	_, error := NewPlateau(3, -2)
+
+	if error == nil {
+		t.Errorf("plateau cannot be created with negative Y coordinate")
+	}
+}
+
+func TestCannotCreatePlateauWithNegXAndYCoordinate(t *testing.T) {
+	_, error := NewPlateau(-1, -2)
+
+	if error == nil {
+		t.Errorf("plateau cannot be created with negative X and Y coordinate")
+	}
+}
