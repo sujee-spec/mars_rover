@@ -45,6 +45,10 @@ func (r *Rover) moveForward() *Rover {
 		r.A = r.A + 1
 		return r
 	}
+	if r.Direction == N {
+		r.B = r.B + 1
+		return r
+	}
 	return nil
 }
 

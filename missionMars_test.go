@@ -151,3 +151,12 @@ func TestMoveRoverForwardInEastDirection(t *testing.T) {
 		t.Errorf("on command 'M' with direction 'E' x coordinate should become 2")
 	}
 }
+func TestMoveRoverForwardInNorthDirection(t *testing.T) {
+	plateau, _ := NewPlateau(5, 5)
+	rover, _ := plateau.NewRover(1, 2, N)
+
+	rover.MoveRover("M")
+	if rover.B != 3 {
+		t.Errorf("on command 'M' with direction '1,2,N' coordinates should become '1,3,N'")
+	}
+}
