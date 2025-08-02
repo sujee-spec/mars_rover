@@ -40,6 +40,14 @@ func (p *Plateau) NewRover(a, b int, d direction) (*Rover, error) {
 	return &Rover{A: a, B: b, Direction: d}, nil
 }
 
+func (r *Rover) moveForward() *Rover {
+	if r.Direction == E {
+		r.A = r.A + 1
+		return r
+	}
+	return nil
+}
+
 func (r *Rover) MoveRover(inst string) (*Rover, error) {
 
 	for i := 0; i < len(inst); i++ {
@@ -50,6 +58,9 @@ func (r *Rover) MoveRover(inst string) (*Rover, error) {
 			return r, nil
 		case 'R':
 			r.Direction = (r.Direction + 3) % 4
+			return r, nil
+		case 'M':
+			r.moveForward()
 			return r, nil
 		}
 	}
