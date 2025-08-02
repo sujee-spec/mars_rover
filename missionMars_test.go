@@ -37,7 +37,8 @@ func TestCannotCreatePlateauWithNegXAndYCoordinate(t *testing.T) {
 }
 
 func TestCreateNewRover(t *testing.T) {
-	_, error := NewRover(1, 2)
+	plateau, _ := NewPlateau(5, 6)
+	_, error := plateau.NewRover(1, 2)
 
 	if error != nil {
 		t.Errorf("rover must exist with 1,2 coordinates")
@@ -45,7 +46,8 @@ func TestCreateNewRover(t *testing.T) {
 }
 
 func TestCannotCreateRoverWithNegXCoordinate(t *testing.T) {
-	_, error := NewRover(-1, 0)
+	plateau, _ := NewPlateau(5, 6)
+	_, error := plateau.NewRover(-1, 0)
 
 	if error == nil {
 		t.Errorf("rover cannot be created with negative x coordinate")
@@ -61,9 +63,19 @@ func TestCannotCreateRoverWithNegYCoordinate(t *testing.T) {
 }
 
 func TestCannotCreateRoverWithNegXAndYCoordinate(t *testing.T) {
-	_, error := NewRover(-1, -2)
+	plateau, _ := NewPlateau(5, 6)
+	_, error := plateau.NewRover(-1, -2)
 
 	if error == nil {
 		t.Errorf("rover cannot be created with negative X and Y coordinate")
+	}
+}
+
+func TestCheckRoverCannotGoBeyondPlateauRange(t *testing.T) {
+	p, _ := NewPlateau(5, 5)
+	_, err := p.NewRover(6, 2)
+
+	if err == nil {
+		t.Errorf("rover creation cannot go beyong plateau")
 	}
 }
